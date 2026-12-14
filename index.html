@@ -998,6 +998,7 @@ function pickItem(p, sel, ans) {
   return reg({ part: p, max: 1, mark: () => sel.value === ans ? 1 : 0, answered: () => sel.value !== "", blanks: () => [sel],
     annotate(s) { sel.classList.add(s ? "okc" : "badc"); } });
 }
+function nbox(label, cls) { const b = box(label, cls); b.setAttribute("inputmode", "decimal"); return b; }
 function box(label, cls) { return el("input", { class: "box" + (cls ? " " + cls : ""), inputmode: "text", autocomplete: "off", spellcheck: "false", "aria-label": label }); }
 // test(value) -> true/false
 function inItem(p, input, test, host, fbHtml) {
@@ -1144,7 +1145,7 @@ const word = list => s => list.map(x => x.toLowerCase().replace(/\s+/g, "")).inc
 
   const q2 = qBlock(panel, "Copy from the worked examples and boxes on page 2.", "Find the example");
   const l2 = el("div", { class: "qlist" }); q2.appendChild(l2);
-  const wa = qa(l2), am = box("Table rule gradient"), ac = box("Table rule y-intercept");
+  const wa = qa(l2), am = nbox("Table rule gradient"), ac = nbox("Table rule y-intercept");
   row(wa, [ql(0) + "The example table gives the rule", M("y ="), am, M("x +"), ac]);
   const ia = [inItem(p, am, T.num(3)), inItem(p, ac, T.num(4))];
   afterItems(p, ia, wa, () => "Look under <b>Writing a rule from a table</b>: y goes up by 3, and y = 4 under x = 0, so <b>y = 3x + 4</b>.");
@@ -1183,11 +1184,11 @@ const word = list => s => list.map(x => x.toLowerCase().replace(/\s+/g, "")).inc
 
   const q2 = qBlock(panel, "Copy from the worked examples on pages 3 and 4.", "Find the example");
   const l2 = el("div", { class: "qlist" }); q2.appendChild(l2);
-  const wa = qa(l2), sx = box("Substitution example x"), sy = box("Substitution example y");
+  const wa = qa(l2), sx = nbox("Substitution example x"), sy = nbox("Substitution example y");
   row(wa, [ql(0) + "The <b>substitution</b> example's answer is", M("("), sx, M(","), sy, M(")")]);
   const ia = [inItem(p, sx, T.num(2)), inItem(p, sy, T.num(1))];
   afterItems(p, ia, wa, () => "Look at step 5 of the substitution example: <b>(2, 1)</b>.");
-  const wb = qa(l2), nv = box("Value of 4 squared");
+  const wb = qa(l2), nv = nbox("Value of 4 squared");
   row(wb, [ql(1) + "Law 2 example: " + M("4⁵ ÷ 4³ = 4² ="), nv]);
   group(p, q2, [...ia, inItem(p, nv, T.num(16), wb, "Index laws, Law 2: 4⁵ ÷ 4³ = 4² = <b>16</b>.")]);
 
@@ -1285,7 +1286,7 @@ const word = list => s => list.map(x => x.toLowerCase().replace(/\s+/g, "")).inc
   group(p, q3, it3);
 
   const qsa = qBlock(panel, "Use the worked example in the <b>Tree diagrams</b> box on page 6 (Sam or Alex says “yes”).", "Find the example");
-  const wsa = qa(qsa), sab = box("Probability that Sam or Alex says yes");
+  const wsa = qa(qsa), sab = nbox("Probability that Sam or Alex says yes");
   row(wsa, ["Pr(yes) =", sab, "(as a decimal)"]);
   group(p, qsa, [inItem(p, sab, T.val(0.42), wsa, "Tree diagrams example: multiply along each “yes” branch, then add: 0.6 × 0.5 + 0.4 × 0.3 = 0.3 + 0.12 = <b>0.42</b>.")]);
 
