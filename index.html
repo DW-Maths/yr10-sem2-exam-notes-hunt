@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 10 Exam (S2) Notes Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* Layout: exercise-book page on graph paper (matches his other review tasks); one part per screen with a sticky progress strip. */
+:root{
+  --paper:#f6f8fc; --grid:#e6ebf4; --surface:#ffffff; --ink:#1b2333; --muted:#596378;
+  --line:#d3dae7; --accent:#2350b8; --accent-soft:#e3eafb; --mean:#e07a1f; --guide:#a66300;
+  --ok:#1d8048; --ok-soft:#e1f3e8; --bad:#c13a3a; --bad-soft:#fbe6e6; --warn:#a66300;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --mean:#f5a35a; --guide:#f0b35a;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10151f; --grid:#161d2b; --surface:#19202e; --ink:#e7ebf3; --muted:#a0aabd;
+  --line:#2f3a51; --accent:#86a8ff; --accent-soft:#25335a; --mean:#f5a35a; --guide:#f0b35a;
+  --ok:#5fcf8c; --ok-soft:#183626; --bad:#ff8585; --bad-soft:#3d1d22; --warn:#f0b35a; color-scheme:dark}
+:root{--miss:#e07a10; --miss-soft:#fff1e0; --miss-glow:rgba(224,122,16,.5)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--miss:#f5a35a; --miss-soft:#3a2a17; --miss-glow:rgba(245,163,90,.5)}}
+:root[data-theme="dark"]{--miss:#f5a35a; --miss-soft:#3a2a17; --miss-glow:rgba(245,163,90,.5)}
+/* teacher results colours: green 76-100%, orange 50-75%, red below 50% */
+:root{--band-g:#b7e1cd; --band-g-ink:#0f3d23; --band-o:#fcd9a8; --band-o-ink:#5a3300; --band-r:#f4c7c3; --band-r-ink:#5c1612}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:800}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.m{font-family:var(--f-math);font-weight:600;font-size:1.12em;white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .bar{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.who{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:600 .85rem var(--f-body);cursor:pointer;display:grid;place-items:center}
+.step.cur{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.step.done{border-color:var(--accent);color:var(--accent)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.95rem}
+.timer.over{color:var(--warn)}
+.tr-end{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn.end-btn{padding:8px 14px;font-size:.88rem;border-radius:10px;min-height:44px;line-height:1.2}
+.end-confirm{max-width:1240px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.end-confirm p{margin:0}
+.end-btns{display:flex;gap:10px}
+.end-btns .btn{min-height:44px;padding:8px 18px}
+@media (max-width:560px){.who{flex:1 1 70px}.live-stat{min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis}.tr-end{width:100%;justify-content:space-between}.btn.end-btn{font-size:.82rem;padding:6px 10px}}
+/* Phone held sideways: keep the sticky bar short so the task has room */
+@media (max-height:500px) and (min-width:561px){
+  .top .bar{padding-block:6px;row-gap:6px}
+  .steps{gap:4px}
+  .step{width:36px;height:36px}
+  .tr-end{gap:8px}
+  .btn.end-btn{font-size:.8rem;padding:6px 10px;min-height:40px}
+}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:22px;min-width:0}
+.panel-head{display:grid;gap:6px}
+.q{display:grid;gap:12px;padding-top:18px;border-top:1px dashed var(--line);min-width:0}
+.q-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q-top>span:nth-child(2){flex:1 1 240px;min-width:0}
+.q-num{font-family:var(--f-display);font-weight:800;color:var(--accent)}
+.q-tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.q-mark{margin-left:auto;font-weight:600;font-size:.9rem;padding:2px 10px;border-radius:99px}
+.q-mark:empty{display:none}
+.q.ok .q-mark{background:var(--ok-soft);color:var(--ok)}
+.q.part .q-mark{background:var(--accent-soft);color:var(--accent)}
+.q.bad .q-mark{background:var(--bad-soft);color:var(--bad)}
+.tip{font-size:.9rem;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.95rem}
+.ctx{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+
+/* graphs */
+.plot{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.plot .pbg{fill:var(--surface)}
+.plot .gl{stroke:var(--line);stroke-width:1}
+.plot .ax{stroke:var(--ink);stroke-width:1.8}
+.plot .frame{fill:none;stroke:var(--line);stroke-width:1}
+.plot .tk{fill:var(--muted);font:500 11px var(--f-body)}
+.plot .tt{fill:var(--ink);font:600 12px var(--f-body)}
+.plot .pt{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.plot .pt.given{fill:var(--muted)}
+.plot .pt.okc{fill:var(--ok)}
+.plot .pt.badc{fill:var(--bad)}
+.plot .ring{fill:none;stroke:var(--ok);stroke-width:2.2;stroke-dasharray:3 2}
+.plot .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.plot .axl{stroke:var(--mean);stroke-width:2;stroke-dasharray:6 4}
+.plot .kp{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.plot .lab{font:700 14px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.plot.tap{cursor:crosshair}
+.graph-box{max-width:460px;width:100%;min-width:0}
+.graph-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.graph-row{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{font-size:.88rem;color:var(--muted)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start;min-width:0;background:var(--surface)}
+.row-l{font-size:.85rem;font-weight:600;color:var(--muted)}
+
+/* tables */
+.tw-wrap{overflow-x:auto}
+table.tw{border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tw th,table.tw td{border:1.5px solid var(--ink);padding:6px 8px;text-align:center;min-width:52px}
+table.tw th{background:var(--paper);font-weight:600;font-family:var(--f-math);font-size:1.1rem}
+table.tw td{font-weight:600}
+table.tw td input.box{width:3.4em}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .95rem var(--f-body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer;text-align:left}
+.chip.m-chip{font-family:var(--f-math);font-size:1.1rem;font-weight:600}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.chip.should{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-soft)}
+.chip.should[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.tf{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.tf:last-child{border-bottom:0}
+.tf>span{flex:1 1 240px;min-width:0}
+
+/* word bank + sentences */
+.bank{display:flex;flex-wrap:wrap;gap:6px 8px}
+.bank span{padding:3px 12px;border:1.5px solid var(--accent);border-radius:99px;font-weight:600;font-size:.92rem;color:var(--accent);background:var(--surface)}
+.sent{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:6px 0}
+.sent .ql{font-weight:600;color:var(--muted)}
+select.pick{font:500 .95rem var(--f-body);padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+select.pick:focus{border-color:var(--accent);outline:none}
+select.pick.okc{border-color:var(--ok);background:var(--ok-soft)}
+select.pick.badc{border-color:var(--bad);background:var(--bad-soft)}
+
+/* inputs */
+input.box{font:600 1rem var(--f-body);text-align:center;padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;width:4.2em}
+input.box:focus{border-color:var(--accent);outline:none}
+input.box.okc{border-color:var(--ok);background:var(--ok-soft)}
+input.box.badc{border-color:var(--bad);background:var(--bad-soft)}
+.calc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.05rem}
+.qlist{display:grid;gap:14px}
+.qa{display:grid;gap:8px;min-width:0}
+.qa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qa-text{min-width:0}
+.ql{font-weight:600;color:var(--muted);margin-right:6px}
+.unit{color:var(--muted);font-weight:500}
+.work{font-family:var(--f-math);font-size:1.05rem;display:grid;gap:2px}
+
+/* buttons */
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:600 1rem var(--f-body);border-radius:12px;padding:12px 22px;border:1.5px solid var(--accent);cursor:pointer;background:var(--surface);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn.check{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small-btn{font:500 .85rem var(--f-body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+.small-btn:hover{color:var(--ink)}
+.step:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* start */
+.hero{display:grid;gap:14px;padding-block:18px 26px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.9rem}
+.field input{font:500 1.05rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.field input:focus{border-color:var(--accent);outline:none}
+.parts-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:p}
+.parts-list li{display:flex;gap:12px;align-items:baseline;counter-increment:p}
+.parts-list li::before{content:counter(p);font-family:var(--f-display);font-weight:800;color:var(--accent);width:1.2em;flex:none}
+.rules{display:grid;gap:10px}
+.preview-note{font-size:.9rem;border:1px dashed var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px}
+.ex code{font:600 1rem var(--f-body);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+
+/* feedback / results */
+.fb{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.92rem;display:grid;gap:8px;min-width:0}
+.fb b.fb-h{color:var(--bad)}
+.part-result{border-radius:12px;padding:12px 16px;font-weight:500;display:grid;gap:4px}
+.part-result.good{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.part-result.mixed{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent)}
+.part-result strong{font-family:var(--f-display);font-size:1.25rem}
+.nav-hint{flex-basis:100%;text-align:right;font-size:.88rem;color:var(--muted)}
+table.scores{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.scores th,table.scores td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.scores th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.scores td.n{text-align:right;font-weight:600;white-space:nowrap}
+table.scores tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.scores-wrap{overflow-x:auto}
+.save{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-weight:500}
+.save.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.save.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.save.wait{color:var(--muted)}
+/* missed answers: boxes left blank pulse orange when Check answers is pressed */
+.missing{animation:missPulse 1.1s ease-in-out infinite}
+input.box.missing,select.pick.missing{border-color:var(--miss);background:var(--miss-soft)}
+.chips.missing,.graph-box.missing{border-radius:12px;outline:2px solid var(--miss);outline-offset:4px}
+@keyframes missPulse{0%,100%{box-shadow:0 0 0 0 var(--miss-glow)}50%{box-shadow:0 0 0 7px var(--miss-glow)}}
+.nav-hint.warn{color:var(--miss);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* inputs at 16px or more so phones don't zoom in when a box is tapped */
+@media (pointer:coarse){
+  input.box,select.pick,.field input{font-size:16px}
+  .step{width:40px;height:40px;font-size:.95rem}
+  .chip{min-height:44px}
+  #resTable thead th .sortbtn{min-height:40px;padding:8px 6px;margin:-8px -6px}
+}
+.class-tag{display:inline-flex;gap:8px;align-items:center;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;align-self:end}
+
+/* live sending status (student) */
+.live-stat{font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.live-stat.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.live-stat:empty{display:none}
+
+/* teacher screen */
+.link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.link-row input{flex:1 1 280px;min-width:0;font:500 1rem var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.copy-msg{font-size:.88rem;color:var(--ok);font-weight:600}
+.res-head{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.res-head h2{flex:1 1 auto}
+.counts{font-weight:600;font-variant-numeric:tabular-nums}
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.conn .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.conn.live .dot{background:var(--ok)}
+.conn.wait .dot{background:var(--miss)}
+.conn.bad .dot{background:var(--bad)}
+.conn.bad{color:var(--bad)}
+.t-warn{color:var(--bad);font-weight:500}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#tSaved h2{font-size:1.15rem;margin-top:8px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.saved-btn{display:grid;gap:2px;text-align:left;font:500 .95rem var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.saved-btn b{font-family:var(--f-display);font-size:1.1rem}
+.saved-btn:hover{border-color:var(--accent)}
+.res-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* Name column stays in view while the results table scrolls sideways on a narrow screen */
+table.res th:first-child,table.res td.name{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+/* Bigger tap targets on touch screens */
+table.res{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+table.res th,table.res td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.res th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.25}
+table.res th.pc,table.res td.pc{text-align:center;min-width:64px}
+table.res td.pc{font-weight:600;border-left:2px solid var(--surface)}
+table.res td.name{font-weight:600;min-width:120px;max-width:220px;overflow-wrap:break-word}
+#teacher.wrap{max-width:1180px}
+table.res td:last-child,table.res th:last-child{white-space:nowrap}
+table.res th .sortbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+table.res th.pc .sortbtn{justify-content:center}
+table.res th .sortbtn:hover{color:var(--ink);background:var(--paper)}
+table.res th .sortbtn:focus-visible{outline:2px solid var(--accent, #2563eb);outline-offset:1px}
+table.res th .arrow{opacity:.35;font-size:.9em;letter-spacing:0}
+table.res th .arrow.on{opacity:1;color:var(--ink)}
+td.pc.g{background:var(--band-g);color:var(--band-g-ink)}
+td.pc.o{background:var(--band-o);color:var(--band-o-ink)}
+td.pc.r{background:var(--band-r);color:var(--band-r-ink)}
+td.status{white-space:nowrap}
+td.status.fin{color:var(--ok);font-weight:600}
+td.status.ended{color:var(--warn);font-weight:600}
+td.pc.nd{color:var(--muted);font-style:italic;font-size:.9em}
+.empty{color:var(--muted);text-align:center;padding:26px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:10px 14px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger.solid{background:var(--bad);color:var(--surface)}
+.print-title{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;background-image:none;color:#000}
+  body::before,.no-print,#app,#top{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .panel{border:0;padding:0;background:#fff}
+  .print-title{display:block;font:700 16pt var(--f-display);margin-bottom:8px;color:#000}
+  table.res{font-size:9pt;color:#000;width:100%;table-layout:auto}
+  table.res th,table.res td{padding:5px 5px}
+  table.res th.pc,table.res td.pc{min-width:0}
+  table.res th{color:#333}
+  table.res th .arrow{display:none}
+  table.res th,table.res td{border-bottom:1px solid #bbb}
+  table.res td.pc{-webkit-print-color-adjust:exact;print-color-adjust:exact;border-left:2px solid #fff}
+  td.pc.g{background:#b7e1cd!important;color:#0f3d23}
+  td.pc.o{background:#fcd9a8!important;color:#5a3300}
+  td.pc.r{background:#f4c7c3!important;color:#5c1612}
+}
+
+/* Notes Hunt: Venn diagrams, fractions and word-answer boxes */
+.plot .mt{fill:var(--ink);font:italic 600 18px var(--f-math)}
+.venn .vs{fill:var(--accent);fill-opacity:.5}
+.venn .vs.okc{fill:var(--ok);fill-opacity:.55}
+.venn .vs.badc{fill:var(--bad);fill-opacity:.55}
+.venn .vs.miss{fill:var(--ok);fill-opacity:.18}
+.venn .vc{fill:none;stroke:var(--ink);stroke-width:2.2;pointer-events:none}
+.venn .vbox{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.venn{cursor:pointer;touch-action:manipulation}
+.venn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:560px){.venn-grid{grid-template-columns:1fr}}
+.venn-cell{display:grid;gap:6px;min-width:0}
+.venn-cap{font-weight:600}
+.venn-key{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.venn-key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+input.box.wide{width:6.4em}
+input.box.word{width:9.5em}
+select.pick{min-height:40px}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+/* ---------- Student top banner ----------
+   Laptop: one row (name · class, status, part circles, timer, End my task at the far right).
+   Phone: two compact rows. */
+.live-stat .ls-short{display:none}
+@media (min-width:561px) and (min-height:501px){
+  .top .bar{max-width:1240px;flex-wrap:nowrap;gap:12px}
+  .who{flex:0 1 auto}
+  .steps{flex-wrap:nowrap;flex:0 0 auto}
+  .live-stat{flex:0 0 auto}
+  .tr-end{flex-wrap:nowrap;flex:0 0 auto}
+  .btn.end-btn{white-space:nowrap}
+}
+/* narrower laptop: shrink slightly so it stays on one row (never shorten the wording) */
+@media (min-width:561px) and (max-width:1180px) and (min-height:501px){
+  .top .bar{gap:8px;padding-block:8px}
+  .who{font-size:.9rem}
+  .live-stat{font-size:.76rem;padding:3px 8px}
+  .steps{gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .timer{font-size:.85rem}
+  .tr-end{gap:8px}
+  .btn.end-btn{font-size:.8rem;padding:6px 10px;min-height:36px}
+}
+/* phone turned sideways: two compact rows */
+@media (max-height:500px) and (min-width:561px){
+  .top .bar{flex-wrap:wrap;row-gap:4px;padding-block:5px;gap:8px}
+  .steps{flex-wrap:nowrap}
+  .step{width:32px;height:32px}
+  .tr-end{flex-basis:100%;justify-content:flex-end;gap:10px}
+  .btn.end-btn{font-size:.78rem;padding:4px 10px;min-height:34px}
+  .timer{font-size:.85rem}
+}
+/* phone held upright: two compact rows; row 1 name, short status, circles; row 2 timer and End */
+@media (max-width:560px){
+  .top .bar{flex-wrap:wrap;gap:6px;row-gap:4px;padding-block:6px}
+  .who{flex:1 1 0;min-width:0;font-size:.88rem}
+  .live-stat{flex:0 0 auto;font-size:.72rem;padding:2px 7px;max-width:none}
+  .live-stat .ls-short{display:inline}
+  .live-stat .ls-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .steps{flex:0 0 auto;flex-wrap:nowrap;gap:4px}
+  .step{width:28px;height:28px;font-size:.8rem}
+  .tr-end{flex-basis:100%;width:auto;justify-content:space-between;gap:8px}
+  .timer{font-size:.82rem}
+  .btn.end-btn{font-size:.76rem;padding:4px 10px;min-height:34px}
+}
+/* upright phone: a long name wraps rather than being cut short */
+@media (max-width:560px){.who{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}}
+</style>
+</head>
+<body>
+
+<!-- ================= STUDENT PAGE ================= -->
+<header class="top" id="top" hidden>
+  <div class="bar">
+    <div class="who" id="who"></div>
+    <span class="live-stat" id="liveStat" role="status"></span>
+    <nav class="steps" id="steps" aria-label="Parts"></nav>
+    <div class="tr-end">
+      <div class="timer" id="timer" aria-live="off">0:00</div>
+      <button class="btn end-btn" id="endBtn" type="button" hidden>End my task, and send my scores</button>
+    </div>
+  </div>
+  <div class="end-confirm" id="endConfirm" role="alertdialog" aria-labelledby="endQ" hidden>
+    <p id="endQ"><strong>Are you sure? You can't go back.</strong></p>
+    <div class="end-btns"><button class="btn" id="endNo" type="button">Keep going</button><button class="btn primary" id="endYes" type="button">Yes</button></div>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+  <section id="s-start" class="screen">
+    <div class="hero">
+      <h1>Year 10 Exam (S2) Notes Hunt</h1>
+      <p class="muted">About 15 minutes. This is a <b>scavenger hunt</b> through your Semester 2 exam notes, so you get to know what is in them before the exam. There are five parts, one for each topic. Have your notes open in front of you. At the end of each part, press <b>Check answers</b> and read the feedback before you move on.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Your details</h2><p class="muted">Type your name so your teacher gets your results. If someone in your class has the same first name, add the first letter of your surname (e.g. Ava R).</p></div>
+      <form class="form" id="nameForm" autocomplete="off">
+        <div class="field"><label for="fn">First name</label><input id="fn" required maxlength="40"></div>
+        <div class="class-tag" id="classTag" hidden>Class: <span id="classShow"></span></div>
+        <div class="field" id="classField" hidden><label for="cl">Class</label><input id="cl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
+      </form>
+      <ul class="parts-list" id="partsList"></ul>
+      <div class="rules">
+        <div class="key"><b>Scavenger hunt.</b> Every answer is on the notes page named at the top of each part. Look at the headings, the boxes, the worked examples and the diagrams.</div>
+        <div class="key"><b>Typing.</b> Type words or numbers exactly as you find them. Capitals and spaces don't matter. For a negative number, type a minus sign first, for example <span class="ex"><code>-2</code></span>.</div>
+        <div class="key"><b>Choosing.</b> Tap a button or use a drop-down list to choose an answer. Tap a different one to change your mind.</div>
+        <div class="key"><b>Shading.</b> Tap a region of a Venn diagram to shade it. Tap it again to undo.</div>
+      </div>
+      <p class="t-warn" id="doneMsg" role="alert" hidden>You have already submitted this task on this device. If you need another go, ask your teacher.</p>
+      <div class="nav"><span></span><button class="btn primary" id="startBtn" disabled>Start the task</button></div>
+    </div>
+  </section>
+
+  <div id="partHost"></div>
+
+  <section id="s-review" class="screen" hidden>
+    <div class="panel">
+      <div class="panel-head"><span class="eyebrow" id="revEyebrow">All parts checked</span><h2 id="revTitle">Ready to submit</h2>
+        <p class="muted" id="revSub">Here are your scores. Press Submit to send them to your teacher.</p></div>
+      <div class="scores-wrap"><table class="scores" id="scoreTable"></table></div>
+      <div class="save" id="saveStatus" role="status" hidden></div>
+      <div class="nav"><button class="btn" id="revBack">Back to Part 5</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" id="submitBtn">Submit</button></span></div>
+    </div>
+  </section>
+
+  <div class="nav" id="partNav" hidden style="margin-top:16px">
+    <button class="btn" id="prevBtn">Back</button>
+    <span style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn check" id="checkBtn">Check answers</button>
+      <button class="btn primary" id="nextBtn">Next part</button>
+    </span>
+    <span class="nav-hint" id="navHint" aria-live="polite"></span>
+  </div>
+</main>
+
+<!-- ================= TEACHER SCREEN ================= -->
+<main class="wrap" id="teacher" hidden>
+  <section id="t-setup">
+    <div class="hero">
+      <h1>Year 10 Exam (S2) Notes Hunt</h1>
+      <p class="muted">Teacher screen. Start a class (or open a saved one), share the student link, and watch results arrive live on this screen.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Start a class</h2><p class="muted">Type your class, then press Start.</p></div>
+      <form class="form" id="tForm" autocomplete="off">
+        <div class="field"><label for="tcl">Class</label><input id="tcl" maxlength="20" placeholder="Year.Class (e.g. 9.1)"></div>
+      </form>
+      <p class="muted">Results stay on this laptop until you press <strong>Clear</strong>, or for 14 days after you start the class.<br>Results pass through Firebase and are deleted as soon as they arrive.</p>
+      <p class="muted" id="expiredMsg" role="status" hidden></p>
+      <div class="nav"><span></span><button class="btn primary" id="tStart" disabled>Start</button></div>
+      <div id="tSaved"></div>
+    </div>
+  </section>
+
+  <section id="t-live" hidden style="display:grid;gap:18px">
+    <div class="panel no-print">
+      <div class="nav"><button class="btn" id="tBack" type="button">← All classes</button></div>
+      <div class="panel-head"><span class="eyebrow">Student link</span><h2 id="tLinkTitle">Share this link with your class</h2>
+        <p class="muted">Display this link or paste it into Teams, Connect or OneNote. Keep this tab open during the lesson.</p></div>
+      <div class="link-row">
+        <input id="linkOut" readonly aria-label="Student link">
+        <button class="btn primary" id="copyBtn" type="button">Copy</button>
+        <span class="copy-msg" id="copyMsg" role="status"></span>
+      </div>
+      <p class="t-warn" id="tTaken" role="alert" hidden>This class's link belongs to another browser or laptop, so results can't come here. Open the class in the browser you started it in, or <button class="linkbtn" id="newRoomBtn" type="button">make a new link</button> (students would need the new link).</p>
+      <p class="t-warn" id="tOff" role="status" hidden>Can't reach Firebase (the live results service). Check this laptop is online. Results will arrive once it reconnects.</p>
+      <p class="muted" id="tLeft"></p>
+      <p class="muted">Next lesson, open this class again from your saved classes and share the same link.</p>
+    </div>
+
+    <div class="panel">
+      <div class="print-title" id="printTitle"></div>
+      <div class="res-head no-print">
+        <h2 id="tResTitle">Live results</h2>
+        <span class="counts" id="counts">0 students · 0 finished</span>
+        <span class="conn wait" id="conn" role="status"><span class="dot"></span><span id="connText">Connecting…</span></span>
+      </div>
+      <div class="res-wrap"><table class="res" id="resTable"></table></div>
+      <p class="empty no-print" id="emptyMsg">No students yet. Their names appear here as soon as they press Start.</p>
+      <div class="actions no-print">
+        <button class="btn" id="dlBtn" type="button">Download results</button>
+        <button class="btn" id="printBtn" type="button">Print</button>
+        <button class="btn danger" id="clearBtn" type="button">Clear</button>
+      </div>
+      <div class="confirm no-print" id="clearConfirm" hidden>
+        <span>Clear all results for this class? This cannot be undone. Download them first if you need them.</span>
+        <button class="btn danger solid" id="clearYes" type="button">Yes, clear</button>
+        <button class="btn" id="clearNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- Settings ---------- */
+const TASK_SLUG = "yr10-sem2-exam-notes-hunt";       // also the GitHub repository name
+const TASK_TITLE = "Year 10 Exam (S2) Notes Hunt";
+const FILE_TITLE = "Yr10 Sem2 Exam Notes Hunt";   // used for the downloaded results file name
+const SUGGESTED_MINUTES = 15;
+const PART_NAMES = ["Pythagoras & Trig", "Linear Functions", "Algebra & Index Laws", "Bivariate Data", "Probability"];
+const NPN = PART_NAMES.length;
+
+/* ---------- Which page: no room code = teacher screen; ?room=… = student page ---------- */
+const params = new URLSearchParams(location.search);
+const ROOM = (params.get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+const LINK_CLASS = (params.get("class") || "").trim().slice(0, 20);
+const MODE = ROOM ? "student" : "teacher";
+const $ = id => document.getElementById(id);
+
+/* ---------- Saved in this browser only (wrapped so blocked storage never breaks the page) ---------- */
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+// Results are kept in this browser for 14 days after a class is started (or until Clear).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const KEEP_MS = 14 * DAY_MS;
+function purgeExpired() {
+  const gone = [];
+  try {
+    const now = Date.now();
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith(TASK_SLUG + ":room:")) {
+        const v = store.get(k);
+        if (!v || typeof v.created !== "number" || now - v.created > KEEP_MS) {
+          localStorage.removeItem(k);
+          if (MODE === "teacher") tFbDel(k.slice((TASK_SLUG + ":room:").length));
+          if (v && v.cls) gone.push(v.cls);
+        }
+      } else if (k.startsWith(TASK_SLUG + ":outbox:") || k.startsWith(TASK_SLUG + ":attempt:")) {
+        const v = store.get(k);
+        if (!v || typeof v.savedAt !== "number" || now - v.savedAt > KEEP_MS) localStorage.removeItem(k);
+      }
+    });
+    const cur = store.get(TASK_SLUG + ":current-room");
+    if (cur && !store.get(TASK_SLUG + ":room:" + cur)) localStorage.removeItem(TASK_SLUG + ":current-room");
+  } catch (e) {}
+  return gone;
+}
+// Live connection: Firebase Realtime Database over plain HTTPS, so results cross the staff and student
+// wireless networks. Students only drop their results in; this laptop reads them, then deletes them.
+const FB = { key: "AIzaSyB6j84RQmvP6kDgtduqy1A6cVq-6mCDUVI", db: "https://dw-maths-live-default-rtdb.asia-southeast1.firebasedatabase.app" };
+const FB_TASK = "y10hunt";
+const FB_AUTH = "https://identitytoolkit.googleapis.com/v1/", FB_TOKEN = "https://securetoken.googleapis.com/v1/";
+function fbUrl(p, tok) { return FB.db + "/" + FB_TASK + "/" + p + ".json" + (tok ? "?auth=" + encodeURIComponent(tok) : ""); }
+async function fbReq(method, p, body, tok) {
+  const o = { method, cache: "no-store" }; if (body !== undefined) o.body = JSON.stringify(body);
+  const r = await fetch(fbUrl(p, tok), o);
+  if (!r.ok) { const e = new Error("fb " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function fbMsg(d) { const p = JSON.stringify(d); return p.length < 5900 ? { p, t: Date.now() } : null; }
+const ID_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
+function randCode(n) {
+  const r = new Uint32Array(n); let s = "";
+  try { crypto.getRandomValues(r); } catch (e) { for (let i = 0; i < n; i++) r[i] = Math.floor(Math.random() * 1e9); }
+  for (let i = 0; i < n; i++) s += ID_ABC[r[i] % ID_ABC.length];
+  return s;
+}
+
+/* =====================================================================
+   TEACHER SCREEN
+   Each class is saved in this browser for 14 days (or until Clear), with its own link.
+   ===================================================================== */
+const CUR_KEY = TASK_SLUG + ":current-room";
+const roomKey = r => TASK_SLUG + ":room:" + r;
+const T_AUTH = TASK_SLUG + ":fb-auth", T_DEL = TASK_SLUG + ":fb-delete";
+let TS = null;                 // { room, cls, created, rows: { key: row } }
+let tRetry = 0, tTimer = null, tES = null, tTok = null, tTokExp = 0;
+
+function newRoomCode() { return randCode(6); }
+function saveTS() { if (!TS) return; store.set(roomKey(TS.room), TS); store.set(CUR_KEY, TS.room); }
+const nameKey = n => String(n || "").trim().replace(/\s+/g, " ").toLowerCase();
+const pctNum = v => (typeof v === "number" ? Math.round(v * 100) : null);
+const band = p => (p === null ? "" : p >= 76 ? "g" : p >= 50 ? "o" : "r");
+const timeStr = ms => { try { return new Date(ms).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+const dateStr = ms => { const d = new Date(ms); return String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); };
+const dayStr = ms => { try { return new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return ""; } };
+const daysLeft = v => Math.max(0, Math.ceil((v.created + KEEP_MS - Date.now()) / DAY_MS));
+const leftTxt = v => { const d = daysLeft(v); return d <= 1 ? "Removed within a day" : "Removed in " + d + " days"; };
+
+function studentLink() {
+  const base = (location.origin && location.origin !== "null" ? location.origin + location.pathname : location.href.split(/[?#]/)[0]);
+  return base + "?room=" + TS.room + "&class=" + encodeURIComponent(TS.cls);
+}
+function savedClasses() {
+  const out = [];
+  try { Object.keys(localStorage).forEach(k => { if (k.startsWith(TASK_SLUG + ":room:")) { const v = store.get(k); if (v && v.room && v.rows) out.push(v); } }); } catch (e) {}
+  return out.sort((a, b) => b.created - a.created);
+}
+function goneNote(gone) {
+  if (!gone.length) return;
+  const m = $("expiredMsg");
+  m.textContent = (gone.length === 1 ? "Class " + gone[0] + "'s results were" : "Classes " + gone.join(", ") + "' results were") + " removed automatically after 14 days.";
+  m.hidden = false;
+}
+
+function teacherInit() {
+  $("teacher").hidden = false;
+  goneNote(purgeExpired());
+  tFbDelRun();
+  setInterval(() => {
+    const gone = purgeExpired();
+    if (TS && !store.get(roomKey(TS.room))) { tStop(); TS = null; store.del(CUR_KEY); showSetup(); }
+    goneNote(gone); tFbDelRun();
+    if (TS) $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+    else listSaved();
+  }, 60 * 1000);
+  const cur = store.get(CUR_KEY);
+  const saved = cur ? store.get(roomKey(cur)) : null;
+  if (saved && saved.room && saved.rows) { TS = saved; showLive(); } else showSetup();
+}
+function showSetup() {
+  $("t-setup").hidden = false; $("t-live").hidden = true;
+  $("tcl").value = ""; $("tStart").disabled = true;
+  listSaved();
+}
+function listSaved() {
+  const box = $("tSaved"), list = savedClasses();
+  box.replaceChildren();
+  if (!list.length) return;
+  box.appendChild(el("h2", { text: "Your saved classes" }));
+  const wrap = el("div", { class: "saved-list" });
+  list.forEach(v => {
+    const rows = Object.values(v.rows || {});
+    const nFin = rows.filter(r => r.finished).length;
+    const b = el("button", { type: "button", class: "saved-btn" }, [
+      el("b", { text: "Class " + v.cls }),
+      el("span", { text: rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished" }),
+      el("span", { class: "muted", text: "Started " + dayStr(v.created) + " · " + leftTxt(v) })]);
+    b.addEventListener("click", () => { TS = store.get(roomKey(v.room)) || v; $("expiredMsg").hidden = true; saveTS(); showLive(); });
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+}
+$("tcl").addEventListener("input", () => $("tStart").disabled = !$("tcl").value.trim());
+$("tForm").addEventListener("submit", e => { e.preventDefault(); if ($("tcl").value.trim()) $("tStart").click(); });
+$("tStart").addEventListener("click", () => {
+  const cls = $("tcl").value.trim().slice(0, 20);
+  if (!cls) return;
+  TS = { room: newRoomCode(), cls, created: Date.now(), rows: {} };
+  $("expiredMsg").hidden = true;
+  saveTS(); showLive();
+});
+function showLive() {
+  $("t-setup").hidden = true; $("t-live").hidden = false;
+  $("linkOut").value = studentLink();
+  $("tLinkTitle").textContent = "Share this link with " + TS.cls;
+  $("tResTitle").textContent = "Live results · " + TS.cls;
+  $("printTitle").textContent = TASK_TITLE + " · " + TS.cls + " · " + new Date().toLocaleDateString("en-AU");
+  $("tLeft").textContent = leftTxt(TS) + " (14 days after it was started). Download results to keep a copy.";
+  $("tTaken").hidden = true; $("tOff").hidden = true;
+  renderTable();
+  tRetry = 0; tListen();
+  window.scrollTo(0, 0);
+}
+$("tBack").addEventListener("click", () => { tStop(); TS = null; store.del(CUR_KEY); showSetup(); window.scrollTo(0, 0); });
+$("copyBtn").addEventListener("click", () => {
+  const txt = $("linkOut").value, done = () => { $("copyMsg").textContent = "Copied"; setTimeout(() => $("copyMsg").textContent = "", 2500); };
+  const fallback = () => { const i = $("linkOut"); i.focus(); i.select(); try { document.execCommand("copy"); done(); } catch (e) { $("copyMsg").textContent = "Select the link and copy it"; } };
+  try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+});
+
+function setConn(state, text) {
+  const c = $("conn");
+  c.className = "conn " + ({ live: "live", wait: "wait", bad: "bad" }[state] || "wait");
+  $("connText").textContent = text;
+  $("tOff").hidden = state !== "bad" || !$("tTaken").hidden;
+}
+// This laptop signs in to Firebase anonymously (no account needed), so only it can read and delete its classes' results.
+async function tAuth() {
+  if (tTok && Date.now() < tTokExp - 300000) return tTok;
+  const a = store.get(T_AUTH);
+  if (a && a.rt) {
+    const r = await fetch(FB_TOKEN + "token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(a.rt) });
+    if (r.ok) { const j = await r.json(); tTok = j.id_token; tTokExp = Date.now() + (Number(j.expires_in) || 3600) * 1000; if (j.refresh_token && j.refresh_token !== a.rt) { a.rt = j.refresh_token; store.set(T_AUTH, a); } return tTok; }
+    if (r.status >= 500) throw new Error("auth " + r.status);
+  }
+  const r = await fetch(FB_AUTH + "accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+  if (!r.ok) throw new Error("auth " + r.status);
+  const j = await r.json(); store.set(T_AUTH, { rt: j.refreshToken, uid: j.localId });
+  tTok = j.idToken; tTokExp = Date.now() + (Number(j.expiresIn) || 3600) * 1000; return tTok;
+}
+function tStop() { clearTimeout(tTimer); if (tES) { try { tES.close(); } catch (e) {} tES = null; } }
+function tReply(room, dev, x) { const m = fbMsg(x); if (!m) return; tAuth().then(tok => fbReq("POST", room + "/out/" + dev, m, tok)).catch(() => {}); }
+const tSeen = {};
+function tHandle(room, key, msg) {
+  if (!msg || !TS || TS.room !== room || tSeen[key]) return;
+  tSeen[key] = 1;
+  let d = null; try { d = JSON.parse(msg.p); } catch (e) {}
+  const dev = d && typeof d.device === "string" && /^[A-Z2-9]{10}$/.test(d.device) ? d.device : null;
+  if (d && dev) onStudentData({ send: x => tReply(room, dev, x) }, d);
+  tAuth().then(tok => fbReq("DELETE", room + "/in/" + key, undefined, tok)).catch(() => { delete tSeen[key]; });
+}
+function tOnEv(es, room, e) {
+  if (es !== tES) return;
+  let v; try { v = JSON.parse(e.data); } catch (x) { return; }
+  if (!v) return;
+  const parts = String(v.path || "/").split("/").filter(Boolean);
+  if (!parts.length) { if (v.data && typeof v.data === "object") for (const k of Object.keys(v.data)) tHandle(room, k, v.data[k]); }
+  else if (parts.length === 1 && e.type === "put" && v.data && typeof v.data === "object") tHandle(room, parts[0], v.data);
+}
+async function tListen() {
+  tStop(); setConn("wait", "Connecting…");
+  if (!TS) return;
+  const room = TS.room;
+  try {
+    const tok = await tAuth(); if (!TS || TS.room !== room) return;
+    const a = store.get(T_AUTH) || {};
+    try { await fbReq("PUT", room + "/owner", a.uid, tok); }
+    catch (e) { if (e.status === 401 || e.status === 403) { $("tTaken").hidden = false; setConn("bad", "Not connected"); return; } throw e; }
+    if (!TS || TS.room !== room) return;
+    $("tTaken").hidden = true;
+    const es = new EventSource(fbUrl(room + "/in", tok)); tES = es;
+    es.addEventListener("open", () => { if (es !== tES) return; tRetry = 0; setConn("live", "Live: students can join"); });
+    es.addEventListener("put", e => tOnEv(es, room, e)); es.addEventListener("patch", e => tOnEv(es, room, e));
+    const again = d => { if (es !== tES) return; tStop(); setConn("bad", "Not connected. Trying again…"); tTimer = setTimeout(tListen, d); };
+    es.addEventListener("auth_revoked", () => { tTok = null; again(500); });
+    es.addEventListener("cancel", () => { tTok = null; again(3000); });
+    es.onerror = () => again(Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+    tTimer = setTimeout(() => { if (es === tES) { tTok = null; tListen(); } }, Math.max(60000, tTokExp - Date.now() - 360000));
+  } catch (e) {
+    if (!TS || TS.room !== room) return;
+    setConn("bad", "Not connected. Trying again…");
+    tTimer = setTimeout(tListen, Math.min(30000, 2000 * Math.pow(2, tRetry++)));
+  }
+}
+window.addEventListener("online", () => { if (MODE === "teacher" && TS) { tRetry = 0; tListen(); } tFbDelRun(); });
+// Remove a class's data from Firebase (Clear, new link, or the 14-day removal); retried later if this laptop is offline.
+function tFbDel(room) { if (!room) return; const L = store.get(T_DEL) || []; if (L.indexOf(room) < 0) { L.push(room); store.set(T_DEL, L); } tFbDelRun(); }
+async function tFbDelRun() {
+  const L = store.get(T_DEL) || []; if (!L.length) return;
+  let tok; try { tok = await tAuth(); } catch (e) { return; }
+  const drop = room => { const M = (store.get(T_DEL) || []).filter(x => x !== room); if (M.length) store.set(T_DEL, M); else store.del(T_DEL); };
+  for (const room of L.slice()) {
+    try { await fbReq("DELETE", room, undefined, tok); drop(room); }
+    catch (e) { if (e.status === 401 || e.status === 403) drop(room); }
+  }
+}
+
+$("newRoomBtn").addEventListener("click", () => {
+  if (!TS) return;
+  const old = TS.room;
+  TS.room = newRoomCode();
+  store.del(roomKey(old)); tFbDel(old); saveTS();
+  showLive();
+});
+
+function onStudentData(conn, d) {
+  if (!d || d.type !== "progress" || !TS) return;
+  const name = String(d.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!name) return;
+  // One row per student: matched by device + name + attempt id (kept if the student reloads mid-task).
+  const dev = String(d.device || d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const att = String(d.id || "").replace(/[^a-z0-9]/gi, "").slice(0, 24);
+  const key = dev + "|" + nameKey(name) + "|" + att;
+  const now = Date.now();
+  let row = TS.rows[key];
+  if (!row) row = TS.rows[key] = { name, parts: PART_NAMES.map(() => null), overall: null, finished: false, joined: now, submittedAt: null };
+  row.name = name;
+  (Array.isArray(d.parts) ? d.parts : []).slice(0, NPN).forEach((v, i) => { if (typeof v === "number" && v >= 0 && v <= 1) row.parts[i] = v; });
+  if (typeof d.overall === "number" && d.overall >= 0 && d.overall <= 1) row.overall = d.overall;
+  if (d.finished && d.endedEarly) row.endedEarly = true;
+  if (d.finished) { row.finished = true; if (!row.submittedAt) row.submittedAt = typeof d.submittedAt === "number" ? d.submittedAt : now; }
+  row.updated = now;
+  saveTS(); renderTable();
+  try { conn.send({ type: "ack", id: d.id, seq: d.seq }); } catch (e) {}
+}
+
+// Sortable columns: 0 Name, 1..NPN parts, then Overall, Status, Submitted.
+// First click ascending, next click descending, and so on. Blanks always go to the bottom.
+function tryNumbers(rows) {
+  const n = new Map(), by = {};
+  rows.slice().sort((a, b) => a.joined - b.joined).forEach(r => { const k = nameKey(r.name); by[k] = (by[k] || 0) + 1; n.set(r, by[k]); });
+  return n;
+}
+let TRY = new Map();
+const rowLabel = r => r.name;
+function sortKey(r, col) {
+  if (col === 0) return nameKey(r.name);
+  if (col >= 1 && col <= NPN) return pctNum(r.parts[col - 1]);
+  if (col === NPN + 1) return pctNum(r.overall);
+  if (col === NPN + 2) return r.finished ? (r.endedEarly ? 1 : 2) : 0;
+  if (col === NPN + 3) return r.submittedAt || null;
+  return null;
+}
+function sortedRows() {
+  const rows = Object.values(TS.rows).sort((a, b) => a.joined - b.joined);
+  TRY = tryNumbers(rows);
+  const s = TS.sort;
+  if (!s || typeof s.col !== "number") return rows;
+  const dir = s.dir === "desc" ? -1 : 1;
+  return rows.map((r, i) => ({ r, i, k: sortKey(r, s.col) })).sort((a, b) => {
+    const an = a.k === null || a.k === undefined, bn = b.k === null || b.k === undefined;
+    if (an || bn) return an && bn ? a.i - b.i : an ? 1 : -1;
+    const c = typeof a.k === "string" ? a.k.localeCompare(b.k) : a.k - b.k;
+    return c ? c * dir : a.i - b.i;
+  }).map(x => x.r);
+}
+function sortBy(col) {
+  const s = TS.sort;
+  TS.sort = { col, dir: s && s.col === col && s.dir === "asc" ? "desc" : "asc" };
+  saveTS(); renderTable();
+  const b = document.querySelector('#resTable th button[data-col="' + col + '"]'); if (b) b.focus();
+}
+function sortTh(label, col, cls) {
+  const s = TS.sort, on = s && s.col === col;
+  const btn = el("button", { type: "button", class: "sortbtn", "data-col": String(col), title: "Sort by " + label }, [
+    el("span", { text: label }), el("span", { class: "arrow" + (on ? " on" : ""), "aria-hidden": "true", text: on ? (s.dir === "desc" ? "▼" : "▲") : "↕" })]);
+  btn.addEventListener("click", () => sortBy(col));
+  const th = el("th", cls ? { class: cls } : {}, [btn]);
+  th.setAttribute("aria-sort", on ? (s.dir === "desc" ? "descending" : "ascending") : "none");
+  return th;
+}
+
+function renderTable() {
+  const t = $("resTable"); t.replaceChildren();
+  const rows = sortedRows();
+  const head = el("tr", {}, [sortTh("Name", 0)]);
+  PART_NAMES.forEach((n, i) => head.appendChild(sortTh((i + 1) + " " + n, i + 1, "pc")));
+  head.append(sortTh("Overall", NPN + 1, "pc"), sortTh("Status", NPN + 2), sortTh("Submitted", NPN + 3));
+  t.appendChild(el("thead", {}, [head]));
+  const body = el("tbody");
+  rows.forEach(r => {
+    const tr = el("tr", {}, [el("td", { class: "name", text: rowLabel(r) })]);
+    const nd = r.finished && r.endedEarly; // ended early: parts never checked are "not done"
+    r.parts.forEach(v => { const p = pctNum(v); tr.appendChild(el("td", { class: "pc " + (p === null && nd ? "nd" : band(p)), text: p === null ? (nd ? "not done" : "") : p + "%" })); });
+    const o = pctNum(r.overall);
+    tr.appendChild(el("td", { class: "pc " + (o === null && nd ? "nd" : band(o)), text: o === null ? (nd ? "not done" : "") : o + "%" }));
+    tr.appendChild(el("td", { class: "status" + (nd ? " ended" : r.finished ? " fin" : ""), text: nd ? "Ended early" : r.finished ? "✓ finished" : "in progress" }));
+    tr.appendChild(el("td", { text: r.submittedAt ? timeStr(r.submittedAt) : "" }));
+    body.appendChild(tr);
+  });
+  t.appendChild(body);
+  // One row per student (two students with the same first name on different devices get separate rows).
+  const nFin = rows.filter(r => r.finished).length;
+  $("counts").textContent = rows.length + (rows.length === 1 ? " student" : " students") + " · " + nFin + " finished";
+  $("emptyMsg").hidden = rows.length > 0;
+}
+
+$("dlBtn").addEventListener("click", () => {
+  const rows = sortedRows();
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const header = ["Name", "Class"].concat(PART_NAMES.map((n, i) => "Part " + (i + 1) + " " + n + " (%)"), ["Overall (%)", "Status", "Time submitted"]);
+  const lines = [header.map(q).join(",")];
+  rows.forEach(r => {
+    const nd = r.finished && r.endedEarly;
+    const cells = [r.name, TS.cls].concat(r.parts.map(v => { const p = pctNum(v); return p === null ? (nd ? "not done" : "") : p; }));
+    const o = pctNum(r.overall);
+    cells.push(o === null ? (nd ? "not done" : "") : o, nd ? "Ended early" : r.finished ? "finished" : "in progress", r.submittedAt ? timeStr(r.submittedAt) : "");
+    lines.push(cells.map(q).join(","));
+  });
+  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: FILE_TITLE + " - " + TS.cls.replace(/[\\/:*?"<>|]/g, "-") + " - " + dateStr(Date.now()) + ".csv" });
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+$("printBtn").addEventListener("click", () => window.print());
+$("clearBtn").addEventListener("click", () => { $("clearConfirm").hidden = false; $("clearYes").focus(); });
+$("clearNo").addEventListener("click", () => { $("clearConfirm").hidden = true; });
+$("clearYes").addEventListener("click", () => { endClass(); });
+function endClass() {
+  $("clearConfirm").hidden = true;
+  tStop();
+  if (TS) { store.del(roomKey(TS.room)); tFbDel(TS.room); }
+  store.del(CUR_KEY); TS = null;
+  showSetup(); window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   STUDENT PAGE (the task)
+   ===================================================================== */
+/* =====================================================================
+   STUDENT PAGE (the task)
+   ===================================================================== */
+/* ---------- Helpers ---------- */
+const MINUS = "−";
+function el(tag, attrs = {}, kids = []) {
+  const e = tag.startsWith("svg:") ? document.createElementNS("http://www.w3.org/2000/svg", tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v);
+  }
+  kids.forEach(k => e.appendChild(k)); return e;
+}
+function fbBox(html) { return el("div", { class: "fb", html: '<div><b class="fb-h">Not quite.</b> ' + html + "</div>" }); }
+function setMark(qEl, score, max) {
+  qEl.classList.remove("ok", "bad", "part");
+  qEl.classList.add(score === max ? "ok" : score === 0 ? "bad" : "part");
+  qEl.querySelector(".q-mark").textContent = score + " / " + max;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmt = v => { let r = Math.round(v * 100) / 100; if (r === 0) r = 0; return String(r).replace("-", MINUS); };
+const clean = s => String(s || "").trim().replace(/\s+/g, "").replace(/,/g, "").replace(/[−–—]/g, "-");
+// A plain number (e.g. -3, 10.4).
+function num(s) { s = clean(s); return /^-?\d*\.?\d+$/.test(s) ? +s : null; }
+// A fraction a/b (or a whole number). Returns {n, d} with the sign on n, or null.
+function frac(s) {
+  s = clean(s);
+  let m = s.match(/^(-?)(\d+)\/(-?)(\d+)$/);
+  if (m) { const d = +m[4]; if (!d) return null; const neg = (m[1] === "-") !== (m[3] === "-"); return { n: (neg ? -1 : 1) * +m[2], d }; }
+  m = s.match(/^\(?(-?\d+)\)?\/\(?(\d+)\)?$/);
+  if (m && +m[2]) return { n: +m[1], d: +m[2] };
+  if (/^-?\d+$/.test(s)) return { n: +s, d: 1 };
+  return null;
+}
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+// Any number: decimal or fraction.
+function val(s) { const n = num(s); if (n !== null) return n; const f = frac(s); return f ? f.n / f.d : null; }
+const numOK = (s, t, tol) => { const v = num(s); return v !== null && Math.abs(v - t) <= (tol || 1e-9); };
+const valOK = (s, t) => { const v = val(s); return v !== null && Math.abs(v - t) < 1e-6; };
+// Simplified: equal value AND in lowest terms (a whole number counts if the answer is whole).
+const simpOK = (s, n, d) => { const f = frac(s); if (!f) return false; if (Math.abs(f.n / f.d - n / d) > 1e-9) return false; return f.d === 1 || gcd(f.n, f.d) === 1; };
+// Algebra: lower case, no spaces, unicode minus/×/powers normalised, * removed.
+const normX = s => clean(s).toLowerCase().replace(/×/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").replace(/⁴/g, "^4").replace(/\*/g, "");
+
+/* ---------- State ---------- */
+let started = false, submitted = false, endedEarly = false, startTime = 0, endTime = 0;
+const checked = {};
+const isLocked = p => submitted || !!checked[p];
+const Q = [];
+const reg = item => (Q.push(item), item);
+let qn = 0;
+function qBlock(host, text, tag) {
+  const n = ++qn;
+  const q = el("div", { class: "q", html: `<div class="q-top"><span class="q-num">${n}</span><span>${text}</span>${tag ? `<span class="q-tag">${tag}</span>` : ""}<span class="q-mark"></span></div>` });
+  host.appendChild(q); return q;
+}
+function group(p, qEl, items) {
+  reg({ part: p, max: 0, mark: () => 0, answered: () => true,
+    annotate() { setMark(qEl, items.reduce((t, i) => t + i.mark(), 0), items.reduce((t, i) => t + i.max, 0)); } });
+}
+// After a set of items is marked, show one feedback box if any are wrong.
+function afterItems(p, items, host, htmlFn) {
+  reg({ part: p, max: 0, mark: () => 0, answered: () => true,
+    annotate() { if (items.some(i => i.mark() < i.max)) host.appendChild(fbBox(htmlFn())); } });
+}
+
+/* ---------- Coordinate grid with axes through the origin ---------- */
+function grid(o) {
+  const W = o.w || 380, H = o.h || 380, pad = 22;
+  const pw = W - 2 * pad, ph = H - 2 * pad;
+  const sx = x => pad + (x - o.xmin) / (o.xmax - o.xmin) * pw;
+  const sy = y => pad + ph - (y - o.ymin) / (o.ymax - o.ymin) * ph;
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, class: "plot" + (o.tap ? " tap" : ""), role: "img", "aria-label": o.aria || "Coordinate grid" });
+  svg.appendChild(el("svg:rect", { x: pad, y: pad, width: pw, height: ph, class: "pbg" }));
+  for (let x = o.xmin; x <= o.xmax; x++) svg.appendChild(el("svg:line", { x1: sx(x), y1: pad, x2: sx(x), y2: pad + ph, class: "gl" }));
+  for (let y = o.ymin; y <= o.ymax; y++) svg.appendChild(el("svg:line", { x1: pad, y1: sy(y), x2: pad + pw, y2: sy(y), class: "gl" }));
+  svg.appendChild(el("svg:line", { x1: pad, y1: sy(0), x2: pad + pw, y2: sy(0), class: "ax" }));
+  svg.appendChild(el("svg:line", { x1: sx(0), y1: pad, x2: sx(0), y2: pad + ph, class: "ax" }));
+  for (let x = o.xmin; x <= o.xmax; x++) if (x) svg.appendChild(el("svg:text", { x: sx(x), y: sy(0) + 14, class: "tk", "text-anchor": "middle", text: fmt(x) }));
+  for (let y = o.ymin; y <= o.ymax; y++) if (y) svg.appendChild(el("svg:text", { x: sx(0) - 5, y: sy(y) + 4, class: "tk", "text-anchor": "end", text: fmt(y) }));
+  svg.appendChild(el("svg:text", { x: pad + pw - 2, y: sy(0) - 6, class: "tt", "text-anchor": "end", text: "x" }));
+  svg.appendChild(el("svg:text", { x: sx(0) + 6, y: pad + 12, class: "tt", text: "y" }));
+  const lines = el("svg:g"), pts = el("svg:g");
+  svg.append(lines, pts);
+  const G = {
+    svg, sx, sy, lines, pts,
+    inv(cx, cy) {
+      const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+      const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      return { x: clamp(Math.round(o.xmin + (q.x - pad) / pw * (o.xmax - o.xmin)), o.xmin, o.xmax), y: clamp(Math.round(o.ymin + (pad + ph - q.y) / ph * (o.ymax - o.ymin)), o.ymin, o.ymax) };
+    },
+    dot(g, x, y, cls, r) { g.appendChild(el("svg:circle", { cx: sx(x), cy: sy(y), r: r || 5.5, class: cls })); },
+    line(g, m, c) { const x0 = o.xmin, x1 = o.xmax; g.appendChild(el("svg:line", { x1: sx(x0), y1: sy(m * x0 + c), x2: sx(x1), y2: sy(m * x1 + c), class: "curve" })); }
+  };
+  // keep the drawn line inside the plotting area
+  const cpId = "cp" + Math.random().toString(36).slice(2, 7);
+  const defs = el("svg:defs"), cp = el("svg:clipPath", { id: cpId }); cp.appendChild(el("svg:rect", { x: pad, y: pad, width: pw, height: ph })); defs.appendChild(cp); svg.insertBefore(defs, svg.firstChild);
+  lines.setAttribute("clip-path", `url(#${cpId})`);
+  if (o.tap) svg.addEventListener("click", e => o.tap(G.inv(e.clientX, e.clientY)));
+  return G;
+}
+
+/* ---------- Answer widgets ---------- */
+function choice(p, host, opts, ans, mathy) {
+  let v = null;
+  const box = el("div", { class: "chips" });
+  const btns = opts.map(o => {
+    const b = el("button", { type: "button", class: "chip" + (mathy ? " m-chip" : ""), "aria-pressed": "false", text: o });
+    b.addEventListener("click", () => { if (isLocked(p)) return; v = o; btns.forEach(([bb, vv]) => bb.setAttribute("aria-pressed", vv === v)); });
+    box.appendChild(b); return [b, o];
+  });
+  host.appendChild(box);
+  return { box, ok: () => v === ans, answered: () => v !== null,
+    annotate() { btns.forEach(([b, val]) => { if (val === ans) b.classList.add("should"); else if (val === v) b.classList.add("wrong"); }); } };
+}
+function choiceItem(p, host, opts, ans, fbHtml, mathy) {
+  const c = choice(p, host, opts, ans, mathy);
+  return reg({ part: p, max: 1, mark: () => c.ok() ? 1 : 0, answered: c.answered, blanks: () => [c.box],
+    annotate(s) { c.annotate(); if (!s && fbHtml) host.appendChild(fbBox(fbHtml)); } });
+}
+function pick(label, opts) {
+  const sel = el("select", { class: "pick", "aria-label": label });
+  sel.appendChild(el("option", { value: "", text: "choose…" }));
+  opts.forEach(w => sel.appendChild(el("option", { value: w, text: w })));
+  return sel;
+}
+function pickItem(p, sel, ans) {
+  return reg({ part: p, max: 1, mark: () => sel.value === ans ? 1 : 0, answered: () => sel.value !== "", blanks: () => [sel],
+    annotate(s) { sel.classList.add(s ? "okc" : "badc"); } });
+}
+function box(label, cls) { return el("input", { class: "box" + (cls ? " " + cls : ""), inputmode: "text", autocomplete: "off", spellcheck: "false", "aria-label": label }); }
+// test(value) -> true/false
+function inItem(p, input, test, host, fbHtml) {
+  return reg({ part: p, max: 1, mark: () => test(input.value) ? 1 : 0, answered: () => input.value.trim() !== "", blanks: () => [input],
+    annotate(s) { input.classList.add(s ? "okc" : "badc"); if (!s && fbHtml && host) host.appendChild(fbBox(fbHtml)); } });
+}
+const T = {
+  num: (t, tol) => s => numOK(s, t, tol),
+  val: t => s => valOK(s, t),
+  simp: (n, d) => s => simpOK(s, n, d),
+  // unsimplified fraction: must be a fraction (a/b) with the right value
+  frac: (n, d) => s => { const f = frac(s); return !!f && Math.abs(f.n / f.d - n / d) < 1e-9; },
+  expr: list => s => list.map(normX).includes(normX(s))
+};
+function row(host, kids) { const r = el("div", { class: "qa-row" }); kids.forEach(k => r.appendChild(typeof k === "string" ? el("span", { class: "qa-text", html: k }) : k)); host.appendChild(r); return r; }
+const qa = host => { const w = el("div", { class: "qa" }); host.appendChild(w); return w; };
+const ql = k => `<span class="ql">${String.fromCharCode(97 + k)})</span>`;
+const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const M = t => `<span class="m">${t}</span>`;
+
+/* ---------- Venn diagram: tap a region to shade it ---------- */
+// Regions: "a" = A only, "ab" = A and B, "b" = B only, "n" = neither (outside both circles, inside ξ)
+const VENN_NAMES = { a: "A only", ab: "A ∩ B (the overlap)", b: "B only", n: "outside both circles" };
+function vennItem(p, host, label, ans, why) {
+  const W = 300, H = 200, A = [115, 105], B = [185, 105], R = 62;
+  const id = "vn" + Math.random().toString(36).slice(2, 7);
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, class: "plot venn", role: "img", "aria-label": "Venn diagram to shade " + label + ". Tap a region to shade it, tap again to unshade." });
+  svg.innerHTML = `<defs><clipPath id="${id}cA"><circle cx="${A[0]}" cy="${A[1]}" r="${R}"/></clipPath>
+    <mask id="${id}mA"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><circle cx="${B[0]}" cy="${B[1]}" r="${R}" fill="#000"/></mask>
+    <mask id="${id}mB"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><circle cx="${A[0]}" cy="${A[1]}" r="${R}" fill="#000"/></mask>
+    <mask id="${id}mN"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><circle cx="${A[0]}" cy="${A[1]}" r="${R}" fill="#000"/><circle cx="${B[0]}" cy="${B[1]}" r="${R}" fill="#000"/></mask></defs>
+    <rect x="10" y="10" width="${W - 20}" height="${H - 20}" class="pbg"/>
+    <g data-shade></g>
+    <rect x="10" y="10" width="${W - 20}" height="${H - 20}" class="vbox"/>
+    <circle cx="${A[0]}" cy="${A[1]}" r="${R}" class="vc"/><circle cx="${B[0]}" cy="${B[1]}" r="${R}" class="vc"/>
+    <text x="22" y="32" class="mt">ξ</text><text x="62" y="52" class="mt">A</text><text x="226" y="52" class="mt">B</text>`;
+  const g = svg.querySelector("[data-shade]");
+  const shape = k => k === "ab" ? `<circle cx="${B[0]}" cy="${B[1]}" r="${R}" clip-path="url(#${id}cA)"`
+    : k === "a" ? `<circle cx="${A[0]}" cy="${A[1]}" r="${R}" mask="url(#${id}mA)"`
+    : k === "b" ? `<circle cx="${B[0]}" cy="${B[1]}" r="${R}" mask="url(#${id}mB)"`
+    : `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" mask="url(#${id}mN)"`;
+  const on = new Set(); let marked = false;
+  const target = new Set(ans);
+  function draw() {
+    g.innerHTML = ["a", "ab", "b", "n"].map(k => {
+      let cls = "";
+      if (marked) cls = on.has(k) ? (target.has(k) ? "okc" : "badc") : (target.has(k) ? "miss" : "");
+      else if (on.has(k)) cls = " ";
+      return cls ? shape(k) + ` class="vs ${cls.trim()}"/>` : "";
+    }).join("");
+  }
+  const regionAt = (x, y) => { const inA = Math.hypot(x - A[0], y - A[1]) <= R, inB = Math.hypot(x - B[0], y - B[1]) <= R; return inA && inB ? "ab" : inA ? "a" : inB ? "b" : (x >= 10 && x <= W - 10 && y >= 10 && y <= H - 10 ? "n" : null); };
+  const toggle = k => { if (!k || isLocked(p)) return; on.has(k) ? on.delete(k) : on.add(k); draw(); };
+  svg.addEventListener("click", e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse()); toggle(regionAt(q.x, q.y)); });
+  svg.__venn = { set: ks => { on.clear(); ks.forEach(k => on.add(k)); draw(); } };
+  const cell = el("div", { class: "venn-cell" }, [el("div", { class: "venn-cap", html: label }), el("div", { class: "graph-box" }, [svg])]);
+  host.appendChild(cell); draw();
+  const same = () => on.size === target.size && [...on].every(k => target.has(k));
+  return reg({ part: p, max: 1, mark: () => same() ? 1 : 0, answered: () => on.size > 0, blanks: () => [cell.querySelector(".graph-box")],
+    annotate(s) { marked = true; draw(); if (!s) cell.appendChild(fbBox(why + " Shade: <b>" + ans.map(k => VENN_NAMES[k]).join("</b> and <b>") + "</b>. The light green shows the regions you missed.")); } });
+}
+
+/* ---------- Parts ---------- */
+const PARTS = [
+  { name: "Notes Hunt: Pythagoras & Trig", eyebrow: "Scavenger hunt · notes page 1" },
+  { name: "Notes Hunt: Linear Functions", eyebrow: "Scavenger hunt · notes page 2" },
+  { name: "Notes Hunt: Algebra & Index Laws", eyebrow: "Scavenger hunt · notes pages 3–4" },
+  { name: "Notes Hunt: Bivariate Data", eyebrow: "Scavenger hunt · notes page 5" },
+  { name: "Notes Hunt: Probability", eyebrow: "Scavenger hunt · notes page 6" }
+];
+function partPanel(p) {
+  const P = PARTS[p - 1];
+  $("partsList").appendChild(el("li", { text: P.name }));
+  const sec = el("section", { id: "s-" + p, class: "screen", hidden: "" });
+  const panel = el("div", { class: "panel" });
+  panel.appendChild(el("div", { class: "panel-head", html: `<span class="eyebrow">Part ${p} of ${PARTS.length} · ${P.eyebrow}</span><h2>${P.name}</h2>` }));
+  sec.appendChild(panel); $("partHost").appendChild(sec);
+  return panel;
+}
+function finishPanel(p, panel) {
+  panel.appendChild(el("div", { class: "part-result", id: "res-" + p, hidden: "" }));
+  const firstQ = panel.querySelector(".q"); if (firstQ) firstQ.style.cssText = "border-top:0;padding-top:0";
+}
+
+/* ---------- Scavenger hunt helpers: every answer is somewhere on that notes page ---------- */
+const HUNT = n => el("div", { class: "key", html: `<b>Scavenger hunt.</b> Use <b>page ${n}</b> of your exam notes. Every answer is on that page, so look carefully at the headings, examples and diagrams.` });
+const strip = h => h.replace(/<[^>]+>/g, "");
+// rows: [question html, options, answer, where to look on the page]
+function pickRows(p, host, rows) {
+  const its = rows.map(([q, opts, ans], k) => { const s = pick(strip(q), opts); row(host, [ql(k) + q, s]); return pickItem(p, s, ans); });
+  afterItems(p, its, host, () => "Check your notes again:<br>" + rows.filter((r, k) => its[k].mark() === 0)
+    .map(([q, , a, w]) => `${strip(q)} <b>${a}</b>${w ? ` <span class="muted">(${w})</span>` : ""}`).join("<br>"));
+  return its;
+}
+const word = list => s => list.map(x => x.toLowerCase().replace(/\s+/g, "")).includes(String(s || "").toLowerCase().replace(/\s+/g, "").replace(/[−–—]/g, "-"));
+
+/* ===== PART 1: Notes hunt, Pythagoras & Trigonometry (page 1) ===== */
+(() => {
+  const p = 1, panel = partPanel(p);
+  panel.appendChild(HUNT(1));
+  const H = ["Pythagoras or Trigonometry?", "Pythagoras' Theorem", "Pythagoras steps", "Trigonometry – label the triangle", "Trigonometry steps", "Angles of elevation & depression"];
+  const q1 = qBlock(panel, "Which box on page 1 would you look in to find…", "Find it");
+  group(p, q1, pickRows(p, q1, [
+    ["how to decide which method to use?", H, H[0], "the flowchart at the top of the page"],
+    ["what the word <b>adjacent</b> means?", H, H[3], ""],
+    ["what to do when the letter is on the <b>bottom</b> of the ratio?", H, H[4], "step 4b"]
+  ]));
+
+  const q2 = qBlock(panel, "Follow the flowchart at the top of page 1. Where do you end up?", "Flowchart");
+  const TP = ["TRIGONOMETRY", "PYTHAGORAS"];
+  group(p, q2, pickRows(p, q2, [
+    ["You want to find an <b>angle</b>.", TP, "TRIGONOMETRY", "Find a SIDE or an ANGLE? → angle"],
+    ["You want a side. You don't know an angle, but you know <b>two sides</b>.", TP, "PYTHAGORAS", "Know a side AND an angle? → no → Know two sides? → yes"]
+  ]));
+
+  const q3 = qBlock(panel, "Complete each sentence using page 1.", "Fill the gap");
+  group(p, q3, pickRows(p, q3, [
+    ["In Pythagoras, <span class='m'>c</span> is always the…", ["hypotenuse", "adjacent", "opposite"], "hypotenuse", "Pythagoras' Theorem box"],
+    ["The <b>opposite</b> side is across from the…", ["reference angle θ", "right angle", "hypotenuse"], "reference angle θ", "Trigonometry – label the triangle"],
+    ["Step 2 of the Trigonometry steps is…", ["Link to SOH CAH TOA", "Label the sides H, A, O", "Substitute into the trig ratio"], "Link to SOH CAH TOA", "Trigonometry steps"]
+  ]));
+
+  const q4 = qBlock(panel, "Copy from page 1. Type your answer.", "Look closely");
+  const w1 = qa(q4), t1 = box("Type of triangle", "word");
+  row(w1, ["Pythagoras' Theorem only works in a", t1, "triangle."]);
+  group(p, q4, [inItem(p, t1, word(["right-angled", "rightangled", "right angle", "rightangle", "right-angle", "right"]), w1, "Pythagoras' Theorem box: it only works in a <b>right-angled</b> triangle.")]);
+
+  const q5 = qBlock(panel, "<b>Real life.</b> Sam stands on top of a cliff and looks <b>down</b> at a boat on the water. Use the <b>Angles of elevation & depression</b> box. Sam is measuring an angle of…", "Real world");
+  const w5 = qa(q5);
+  group(p, q5, [choiceItem(p, w5, ["elevation", "depression"], "depression", "Looking <b>down</b> from the horizontal “sky” is an angle of <b>depression</b>. Elevation is from the “ground” <b>up</b>.")]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 2: Notes hunt, Linear Functions (page 2) ===== */
+(() => {
+  const p = 2, panel = partPanel(p);
+  panel.appendChild(HUNT(2));
+  const H = ["Coordinates & y = mx + c", "Writing a rule from a table", "Plotting a rule (from a table)", "Gradient from a graph & sketching", "Gradient from two coordinates", "Equation of a line from two points", "Parallel & perpendicular lines", "Inequalities on a number line"];
+  const q1 = qBlock(panel, "Which box on page 2 would you look in to find…", "Find it");
+  group(p, q1, pickRows(p, q1, [
+    ["what an open or closed dot means?", H, H[7], ""],
+    ["how to make a negative reciprocal?", H, H[6], ""]
+  ]));
+
+  const q2 = qBlock(panel, "Copy from the worked examples and boxes on page 2.", "Find the example");
+  const l2 = el("div", { class: "qlist" }); q2.appendChild(l2);
+  const wa = qa(l2), am = box("Table rule gradient"), ac = box("Table rule y-intercept");
+  row(wa, [ql(0) + "The example table gives the rule", M("y ="), am, M("x +"), ac]);
+  const ia = [inItem(p, am, T.num(3)), inItem(p, ac, T.num(4))];
+  afterItems(p, ia, wa, () => "Look under <b>Writing a rule from a table</b>: y goes up by 3, and y = 4 under x = 0, so <b>y = 3x + 4</b>.");
+  const wb = qa(l2), ax = box("Axis letter");
+  row(wb, [ql(1) + "The y-intercept (c) is where the line crosses the", ax, "-axis."]);
+  const wc = qa(l2), eq = box("Word after OR", "word");
+  row(wc, [ql(2) + "≥ means more than OR", eq]);
+  group(p, q2, [...ia,
+    inItem(p, ax, word(["y", "y-axis", "yaxis"]), wb, "Coordinates & y = mx + c box: the y-intercept is where the line crosses the <b>y</b>-axis."),
+    inItem(p, eq, word(["equal", "equalto", "equal to", "equals"]), wc, "Inequalities box: ≥ means more than OR <b>equal</b>.")]);
+
+  const q3 = qBlock(panel, "Complete each sentence using page 2.", "Fill the gap");
+  group(p, q3, pickRows(p, q3, [
+    ["Parallel lines have…", ["the SAME gradient", "the negative reciprocal gradient", "the same y-intercept"], "the SAME gradient", "Parallel & perpendicular lines"],
+    ["A closed dot ● means the number is…", ["included", "not included"], "included", "Inequalities on a number line"],
+    ["Gradient from a graph: units rising or falling ÷ units moved…", ["RIGHT", "LEFT", "UP"], "RIGHT", "Gradient from a graph & sketching"]
+  ]));
+
+  const q4 = qBlock(panel, "Which inequality sign uses an <b>open dot ○</b> on a number line?", "Choose");
+  const w4 = qa(q4);
+  group(p, q4, [choiceItem(p, w4, ["<", "≤", "≥"], "<", "Inequalities box: ○ open dot = <b>not included</b>, used for <b>&lt;</b> and <b>&gt;</b>. ≤ and ≥ use a closed dot ●.", true)]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 3: Notes hunt, Algebra & Index Laws (pages 3-4) ===== */
+(() => {
+  const p = 3, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>Scavenger hunt.</b> Use <b>pages 3 and 4</b> of your exam notes: page 3 is <b>Simultaneous Equations</b> and page 4 is <b>Index Laws & Algebraic Fractions</b>. Look carefully at the headings, examples and diagrams." }));
+  const H = ["Simultaneous equations", "Substitution method", "Elimination method", "Index laws", "Algebraic fractions × and ÷", "Algebraic fractions + and −"];
+  const q1 = qBlock(panel, "Which box on pages 3 and 4 would you look in to find…", "Find it");
+  group(p, q1, pickRows(p, q1, [
+    ["“keep, change, flip”?", H, H[4], ""],
+    ["the “butterfly”?", H, H[5], ""],
+    ["“pronumerals on the LEFT, constants on the RIGHT”?", H, H[2], ""]
+  ]));
+
+  const q2 = qBlock(panel, "Copy from the worked examples on pages 3 and 4.", "Find the example");
+  const l2 = el("div", { class: "qlist" }); q2.appendChild(l2);
+  const wa = qa(l2), sx = box("Substitution example x"), sy = box("Substitution example y");
+  row(wa, [ql(0) + "The <b>substitution</b> example's answer is", M("("), sx, M(","), sy, M(")")]);
+  const ia = [inItem(p, sx, T.num(2)), inItem(p, sy, T.num(1))];
+  afterItems(p, ia, wa, () => "Look at step 5 of the substitution example: <b>(2, 1)</b>.");
+  const wb = qa(l2), nv = box("Value of 4 squared");
+  row(wb, [ql(1) + "Law 2 example: " + M("4⁵ ÷ 4³ = 4² ="), nv]);
+  group(p, q2, [...ia, inItem(p, nv, T.num(16), wb, "Index laws, Law 2: 4⁵ ÷ 4³ = 4² = <b>16</b>.")]);
+
+  const q3 = qBlock(panel, "Complete each sentence using the Index laws box on page 4.", "Fill the gap");
+  group(p, q3, pickRows(p, q3, [
+    ["Law 1: multiplying the same base →", ["ADD the indices", "SUBTRACT the indices", "MULTIPLY the indices"], "ADD the indices", "Index laws, Law 1"],
+    ["Law 5: " + M("a¹ =") + "…", ["a", "1", "0"], "a", "Index laws, Law 5 (1's come and go)"]
+  ]));
+
+  const q4 = qBlock(panel, "Copy from pages 3 and 4. Type your answer.", "Look closely");
+  const l4 = el("div", { class: "qlist" }); q4.appendChild(l4);
+  const w1 = qa(l4), pw = box("Third name for the index", "word");
+  row(w1, [ql(0) + "In " + M("8²") + ", the 2 is the index. It is also called the exponent or the", pw]);
+  const w2 = qa(l4), fc = box("What to multiply every term by", "word");
+  row(w2, [ql(1) + "Elimination: if no pair of terms matches, multiply EVERY term by a", fc]);
+  group(p, q4, [
+    inItem(p, pw, word(["power", "power."]), w1, "Index laws: “2 is the index (exponent / <b>power</b>)”."),
+    inItem(p, fc, word(["factor", "factor.", "number"]), w2, "Elimination method: “multiply EVERY term by a <b>factor</b>”.")
+  ]);
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 4: Notes hunt, Bivariate & Time series data (page 5) ===== */
+(() => {
+  const p = 4, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>Scavenger hunt.</b> Use the <b>Bivariate data</b>, <b>Types of correlation</b> and <b>Time series data</b> boxes on page 5 of your exam notes. Every answer is in those boxes." }));
+  const H = ["Bivariate data", "Time series data"];
+  const q1 = qBlock(panel, "Which box on page 5 would you look in to find…", "Find it");
+  group(p, q1, pickRows(p, q1, [
+    ["what a <b>trend</b> is?", H, H[1], ""],
+    ["interpolation and extrapolation?", H, H[0], ""]
+  ]));
+
+  const q2 = qBlock(panel, "Complete each sentence using page 5.", "Fill the gap");
+  group(p, q2, pickRows(p, q2, [
+    ["The independent variable (x)…", ["works by itself", "depends on the other"], "works by itself", "Bivariate data"],
+    ["Direction can be positive, negative or…", ["none", "linear", "strong"], "none", "A) Direction"],
+    ["Shape is either linear or…", ["non-linear", "negative", "steep"], "non-linear", "C) Shape"],
+    ["Extrapolation (outside the data) is…", ["reliable", "unreliable"], "unreliable", "Bivariate data"]
+  ]));
+
+  const q3 = qBlock(panel, "Copy from page 5. Type your answer.", "Look closely");
+  const l3 = el("div", { class: "qlist" }); q3.appendChild(l3);
+  const wa = qa(l3), u = box("Bivariate example", "word"); row(wa, [ql(0) + "Example: km driven & the cost of an…", u]);
+  const wb = qa(l3), b = box("Word after half above and half", "word"); row(wb, [ql(1) + "A line of best fit has about half the points above and half", b]);
+  group(p, q3, [
+    inItem(p, u, word(["uber", "uber."]), wa, "Bivariate data box: “km driven & the cost of an <b>Uber</b>”."),
+    inItem(p, b, word(["below", "below."]), wb, "Line of best fit: about half the points above and half <b>below</b>.")
+  ]);
+
+  const q4 = qBlock(panel, "Which of these is <b>NOT</b> one of the trends listed in the Time series data box?", "Choose");
+  const w4 = qa(q4);
+  const i4 = [choiceItem(p, w4, ["upward / increase", "downward / decrease", "stays at the same level", "zig-zag"], "zig-zag", "The three trends are <b>upward / increase</b>, <b>downward / decrease</b> and <b>stays at the same level</b>. A zig-zag is not a trend.")];
+  const q5 = qBlock(panel, "<b>Real life.</b> A café extends the trend line on its sales graph to predict its sales in 5 years' time. Using the Time series data box, this prediction is…", "Real world");
+  const w5 = qa(q5);
+  group(p, q4, i4);
+  group(p, q5, [choiceItem(p, w5, ["reliable", "weak & unreliable"], "weak & unreliable", "Time series data box: extending the trend line = <b>weak & unreliable</b>. Predictions using the trend line within the data are reliable.")]);
+
+  const qtc = qBlock(panel, "Use the <b>Types of correlation</b> box on page 5.", "Look closely");
+  group(p, qtc, pickRows(p, qtc, [
+    ["When every point sits exactly on a straight line, the correlation is called…", ["perfect", "strong", "moderate"], "perfect", "Types of correlation"],
+    ["A U-shaped (curved) pattern of points is called…", ["non-linear", "weak", "none"], "non-linear", "Types of correlation"]
+  ]));
+  finishPanel(p, panel);
+})();
+
+/* ===== PART 5: Notes hunt, Probability (page 6) ===== */
+(() => {
+  const p = 5, panel = partPanel(p);
+  panel.appendChild(el("div", { class: "key", html: "<b>Scavenger hunt.</b> Use the <b>Probability</b>, <b>Tree diagrams</b>, <b>Venn diagrams & set notation</b>, <b>Conditional probability</b> and <b>Two-way tables</b> boxes on page 6 of your exam notes." }));
+  const H = ["Probability", "Tree diagrams", "Venn diagrams & set notation", "Two-way tables", "Conditional probability"];
+  const q1 = qBlock(panel, "Which box on page 6 would you look in to find…", "Find it");
+  group(p, q1, pickRows(p, q1, [
+    ["what ∩ means?", H, H[2], ""],
+    ["what changes when you pick <b>without replacement</b>?", H, H[1], ""],
+    ["what <b>complementary</b> events add up to?", H, H[0], ""],
+    ["what Pr(A | B) (“A given B”) means?", H, H[4], ""]
+  ]));
+
+  const q2 = qBlock(panel, "Complete each sentence using page 6.", "Fill the gap");
+  group(p, q2, pickRows(p, q2, [
+    ["On a tree diagram, for one outcome you … along the branches.", ["MULTIPLY", "ADD"], "MULTIPLY", "Tree diagrams"],
+    ["The overlap ∩ means…", ["AND", "OR", "NOT"], "AND", "Venn diagrams & set notation"],
+    ["On a biased tree diagram, use the given fraction, decimal or…", ["%", "ratio", "angle"], "%", "Tree diagrams"]
+  ]));
+
+  const q3 = qBlock(panel, "Copy from page 6. Type or choose your answer.", "Look closely");
+  const l3 = el("div", { class: "qlist" }); q3.appendChild(l3);
+  const wa = qa(l3), cm = box("Meaning of A with a line above", "word");
+  row(wa, [ql(0) + "A′, <span style='text-decoration:overline'>A</span> and “not A” all mean the", cm, "(the opposite)."]);
+  const wb = qa(l3), nb = pick("Bottom of the conditional probability formula", ["n(A)", "n(B)", "n(ξ)"]);
+  row(wb, [ql(1) + M("Pr(A | B) = n(A ∩ B) ÷"), nb]);
+  const it3 = [inItem(p, cm, word(["complement", "thecomplement", "complement."]), wa, "Venn diagrams & set notation: A′, <span style='text-decoration:overline'>A</span> or “not A” all mean the <b>complement</b>."), pickItem(p, nb, "n(B)")];
+  afterItems(p, it3.slice(-1), wb, () => "Look in the <b>Conditional probability</b> box: " + M("Pr(A | B) = " + F("n(A ∩ B)", "n(B)")) + ".");
+  group(p, q3, it3);
+
+  const qsa = qBlock(panel, "Use the worked example in the <b>Tree diagrams</b> box on page 6 (Sam or Alex says “yes”).", "Find the example");
+  const wsa = qa(qsa), sab = box("Probability that Sam or Alex says yes");
+  row(wsa, ["Pr(yes) =", sab, "(as a decimal)"]);
+  group(p, qsa, [inItem(p, sab, T.val(0.42), wsa, "Tree diagrams example: multiply along each “yes” branch, then add: 0.6 × 0.5 + 0.4 × 0.3 = 0.3 + 0.12 = <b>0.42</b>.")]);
+
+  const q4 = qBlock(panel, "Shade each Venn diagram using the <b>Venn diagrams & set notation</b> box. <b>Tap a region</b> to shade it; tap it again to unshade it.", "Tap to shade");
+  q4.appendChild(el("div", { class: "venn-key", html: '<span><i style="background:var(--accent);opacity:.5"></i>your shading</span>' }));
+  const vg = el("div", { class: "venn-grid" }); q4.appendChild(vg);
+  group(p, q4, [
+    vennItem(p, vg, ql(0) + "In <b>neither</b> A nor B", ["n"], "“In neither” goes <b>outside the circles, inside the rectangle</b>."),
+    vennItem(p, vg, ql(1) + M("A′"), ["b", "n"], "′ means <b>NOT</b>: everything inside ξ that is not in A, which is B only and outside both circles.")
+  ]);
+  finishPanel(p, panel);
+})();
+
+
+/* ---------- Navigation ---------- */
+const NP = PARTS.length;
+const ALL_PARTS = PARTS.map((_, i) => i + 1);
+const SCREENS = ["start", ...PARTS.map((_, i) => String(i + 1)), "review"];
+let cur = "start";
+const isPart = n => /^\d+$/.test(n);
+const partItems = p => Q.filter(q => q.part === p && q.max > 0);
+const partScore = p => { const it = partItems(p); return [it.reduce((s, q) => s + q.mark(), 0), it.reduce((s, q) => s + q.max, 0)]; };
+const allChecked = () => PARTS.every((_, i) => checked[i + 1]);
+const frontier = () => { for (let p = 1; p <= NP; p++) if (!checked[p]) return p; return NP + 1; };
+const pct = (s, m) => Math.round(100 * s / m) + "%";
+
+function showScreen(name) {
+  SCREENS.forEach(s => $("s-" + s).hidden = s !== name);
+  cur = name;
+  $("partNav").hidden = !isPart(name);
+  if (name === "review") buildReview();
+  updateNav(); window.scrollTo(0, 0);
+}
+function updateNav() {
+  renderSteps();
+  if (!isPart(cur)) return;
+  const p = +cur, done = partItems(p).every(q => q.answered());
+  $("prevBtn").disabled = endedEarly ? !ALL_PARTS.some(q => q < p && checked[q]) : p === 1;
+  $("checkBtn").hidden = !!checked[p] || submitted;
+  $("checkBtn").disabled = false;
+  const miss = $("s-" + p).querySelectorAll(".missing").length;
+  $("navHint").classList.toggle("warn", !checked[p] && miss > 0);
+  $("nextBtn").disabled = !checked[p];
+  $("nextBtn").textContent = endedEarly ? (ALL_PARTS.some(q => q > p && checked[q]) ? "Next part" : "Back to my scores") : p === NP ? "Go to submit page" : "Next part";
+  $("navHint").textContent = checked[p] ? "" : miss ? `You missed ${miss} answer${miss > 1 ? "s" : ""}. Fill in the orange ${miss > 1 ? "boxes" : "box"}, then press Check answers again.` : done ? "Press Check answers to see how you went." : "Answer every question in this part, then press Check answers.";
+}
+function renderSteps() {
+  const st = $("steps"); st.replaceChildren();
+  const f = frontier();
+  for (let i = 1; i <= NP; i++) {
+    const b = el("button", { class: "step" + (cur === String(i) ? " cur" : checked[i] ? " done" : ""), type: "button", text: i, "aria-label": "Part " + i + ": " + PARTS[i - 1].name });
+    b.disabled = endedEarly ? !checked[i] : i > f;
+    b.addEventListener("click", () => showScreen(String(i)));
+    st.appendChild(b);
+  }
+  if (allChecked() || endedEarly) { const b = el("button", { class: "step" + (cur === "review" ? " cur" : ""), type: "button", text: "✓", "aria-label": "Scores and submit" }); b.addEventListener("click", () => showScreen("review")); st.appendChild(b); }
+}
+// A box stops pulsing orange as soon as the student fills it in.
+function clearMissing(t) { const m = t && t.closest ? t.closest(".missing") : null; if (m) m.classList.remove("missing"); }
+function flagMissing(els) {
+  els.forEach(e => { e.classList.remove("missing"); void e.offsetWidth; e.classList.add("missing"); });
+  updateNav();
+  els[0].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+}
+document.addEventListener("input", e => { clearMissing(e.target); if (started) updateNav(); });
+document.addEventListener("change", e => { clearMissing(e.target); if (started) updateNav(); });
+document.addEventListener("click", e => { if (!/^(INPUT|SELECT)$/.test(e.target.tagName)) clearMissing(e.target); if (started) setTimeout(updateNav, 0); });
+$("prevBtn").addEventListener("click", () => {
+  if (endedEarly) { const b = ALL_PARTS.filter(p => p < +cur && checked[p]).pop(); if (b) showScreen(String(b)); return; }
+  showScreen(String(+cur - 1));
+});
+$("nextBtn").addEventListener("click", () => {
+  if (!checked[+cur]) return;
+  if (endedEarly) { const n = ALL_PARTS.find(p => p > +cur && checked[p]); showScreen(n ? String(n) : "review"); return; }
+  showScreen(+cur === NP ? "review" : String(+cur + 1));
+});
+$("revBack").addEventListener("click", () => showScreen(String(NP)));
+
+/* ---------- Check answers ---------- */
+$("checkBtn").addEventListener("click", () => {
+  const p = +cur;
+  if (checked[p] || submitted) return;
+  const blanks = partItems(p).flatMap(q => q.answered() || !q.blanks ? [] : q.blanks());
+  if (blanks.length) { flagMissing(blanks); return; }
+  if (!partItems(p).every(q => q.answered())) return;
+  checked[p] = true;
+  $("s-" + p).querySelectorAll("input.box").forEach(i => i.readOnly = true);
+  $("s-" + p).querySelectorAll("select").forEach(s => s.disabled = true);
+  $("s-" + p).querySelectorAll(".small-btn").forEach(b => b.hidden = true);
+  Q.filter(q => q.part === p).forEach(q => q.annotate(q.mark()));
+  const [s, m] = partScore(p);
+  const r = $("res-" + p);
+  r.className = "part-result " + (s === m ? "good" : "mixed");
+  r.innerHTML = `<strong>Part ${p}: ${s}/${m} (${pct(s, m)})</strong><span>${s === m ? "All correct. Well done!" : "Read the feedback in the red boxes above, then go to the next part."}</span>`;
+  r.hidden = false;
+  updateNav();
+  sendLive(); // this part's score goes to the teacher's screen
+  const firstFb = $("s-" + p).querySelector(".fb");
+  (firstFb || r).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+});
+
+/* ---------- Start ---------- */
+const studentClass = () => LINK_CLASS || $("cl").value.trim();
+const nameOK = () => $("fn").value.trim() && studentClass();
+["fn", "cl"].forEach(id => $(id).addEventListener("input", () => { $("startBtn").disabled = !nameOK(); $("doneMsg").hidden = true; }));
+$("nameForm").addEventListener("submit", e => { e.preventDefault(); if (nameOK()) $("startBtn").click(); });
+// Enter starts the task once the details are filled in; otherwise it moves to the box that is still empty.
+["fn", "cl"].forEach(id => $(id).addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  if (nameOK()) { $("startBtn").click(); return; }
+  if (!$("fn").value.trim()) $("fn").focus();
+  else if (!LINK_CLASS) $("cl").focus();
+}));
+$("startBtn").addEventListener("click", () => {
+  if (!nameOK() || started) return;
+  // Students submit once: the same name can't start again on this device after submitting or ending early.
+  if (alreadyDone()) { $("doneMsg").hidden = false; return; }
+  started = true; startTime = Date.now();
+  beginAttempt();
+  $("who").textContent = $("fn").value.trim() + " · " + studentClass();
+  ["fn", "cl"].forEach(id => $(id).disabled = true);
+  $("top").hidden = false; $("endBtn").hidden = false; showScreen("1"); tick(); setInterval(tick, 1000);
+  sendLive(); // name goes to the teacher's screen
+});
+function elapsed() { const s = Math.floor(((submitted ? endTime : Date.now()) - startTime) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function tick() {
+  if (!started) return;
+  const t = $("timer"); t.textContent = elapsed() + (submitted ? "" : " / " + SUGGESTED_MINUTES + ":00");
+  t.classList.toggle("over", !submitted && Date.now() - startTime > SUGGESTED_MINUTES * 60000);
+}
+window.addEventListener("beforeunload", e => {
+  if (MODE !== "student") return;
+  if ((started && !submitted) || (submitted && !allSent())) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ---------- Scores + submit ---------- */
+// Overall = total marks earned ÷ marks available. Ending early: only checked parts count; parts never checked are "not done".
+const countedParts = () => ALL_PARTS.filter(p => !endedEarly || checked[p]);
+function totals() { let s = 0, m = 0; countedParts().forEach(p => { const [a, b] = partScore(p); s += a; m += b; }); return [s, m]; }
+function buildReview() {
+  const t = $("scoreTable"); t.replaceChildren();
+  t.appendChild(el("tr", {}, [el("th", { text: "Part" }), el("th", { text: "Score", style: "text-align:right" }), el("th", { text: "Percent", style: "text-align:right" })]));
+  for (let p = 1; p <= NP; p++) {
+    if (endedEarly && !checked[p]) { t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PARTS[p - 1].name }), el("td", { class: "n", text: "not done" }), el("td", { class: "n", text: "not done" })])); continue; }
+    const [s, m] = partScore(p);
+    t.appendChild(el("tr", {}, [el("td", { text: p + ". " + PARTS[p - 1].name }), el("td", { class: "n", text: s + "/" + m }), el("td", { class: "n", text: pct(s, m) })]));
+  }
+  const [s, m] = totals();
+  t.appendChild(el("tr", { class: "total" }, [el("td", { text: "Total" }), el("td", { class: "n", text: m ? s + "/" + m : "not done" }), el("td", { class: "n", text: m ? pct(s, m) : "not done" })]));
+}
+$("submitBtn").addEventListener("click", () => {
+  if (submitted || !allChecked()) return;
+  submitted = true; endTime = Date.now(); tick();
+  $("submitBtn").disabled = true; $("submitBtn").textContent = "Submitted"; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Submitted"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". You can tap a part number at the top to look back at your feedback.";
+  $("endBtn").hidden = true; $("endConfirm").hidden = true;
+  sendLive(); finishAttempt();
+});
+
+/* ---------- End my task early ---------- */
+$("endBtn").addEventListener("click", () => { if (!submitted) { $("endConfirm").hidden = false; $("endNo").focus(); } });
+$("endNo").addEventListener("click", () => { $("endConfirm").hidden = true; $("endBtn").focus(); });
+$("endYes").addEventListener("click", () => {
+  $("endConfirm").hidden = true;
+  if (submitted) return;
+  endedEarly = true; submitted = true; endTime = Date.now(); tick();
+  document.querySelectorAll("#app input.box").forEach(i => i.readOnly = true);
+  document.querySelectorAll("#app select").forEach(x => x.disabled = true);
+  document.querySelectorAll("#app .small-btn").forEach(b => b.hidden = true);
+  document.querySelectorAll("#app .missing").forEach(e => e.classList.remove("missing"));
+  $("endBtn").hidden = true;
+  $("submitBtn").hidden = true; $("revBack").hidden = true;
+  $("revEyebrow").textContent = "Task ended"; $("revTitle").textContent = "Well done, " + $("fn").value.trim();
+  $("revSub").textContent = "Time taken: " + elapsed() + ". Your scores have been sent to your teacher. Parts you didn't check show as not done." + (ALL_PARTS.some(p => checked[p]) ? " You can tap a part number at the top to look back at your feedback." : "");
+  showScreen("review");
+  sendLive(); finishAttempt();
+});
+
+/* =====================================================================
+   LIVE SENDING (student → teacher's screen)
+   Each update holds the student's whole progress, so a missed update is
+   covered by the next. Unsent results are kept in this browser and resent
+   until the teacher's screen confirms them.
+   ===================================================================== */
+const OUTBOX = TASK_SLUG + ":outbox:" + ROOM;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let attemptId = newId();
+const DEVICE_KEY = TASK_SLUG + ":device";
+const deviceId = (() => { const d = store.get(DEVICE_KEY); if (typeof d === "string" && /^[A-Z2-9]{10}$/.test(d)) return d; const n = randCode(10); store.set(DEVICE_KEY, n); return n; })();
+
+/* ---------- One attempt per student ----------
+   The attempt keeps its id if the student reloads part-way through (same row on the teacher's screen).
+   After Submit or End my task, the same name can't start again on this device (students submit once). */
+const ATTEMPT_KEY = TASK_SLUG + ":attempt:" + ROOM;
+function alreadyDone() { const a = store.get(ATTEMPT_KEY); return !!(a && a.done && a.name === nameKey($("fn").value)); }
+function beginAttempt() {
+  const nk = nameKey($("fn").value), a = store.get(ATTEMPT_KEY);
+  attemptId = a && !a.done && a.name === nk && typeof a.id === "string" ? a.id : newId();
+  seq = 0;
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nk, done: false, savedAt: Date.now() });
+}
+function finishAttempt() {
+  store.set(ATTEMPT_KEY, { id: attemptId, name: nameKey($("fn").value), done: true, savedAt: Date.now() });
+}
+let seq = 0, stBusy = false, lastPostFailed = false;
+const sentAt = {};
+
+function progressPayload() {
+  const r4 = x => Math.round(x * 10000) / 10000;
+  const parts = ALL_PARTS.map(p => { if (!checked[p]) return null; const [s, m] = partScore(p); return r4(s / m); });
+  let overall = null;
+  if (submitted) { const [s, m] = totals(); overall = m ? r4(s / m) : null; }
+  return { type: "progress", room: ROOM, id: attemptId, device: deviceId, seq: ++seq, name: $("fn").value.trim(), cls: studentClass(), parts, overall, finished: submitted, endedEarly, submittedAt: submitted ? endTime : null, acked: false };
+}
+// The outbox holds the latest update of every student on this device (e.g. a shared laptop), so nothing unsent is lost.
+let outboxMem = null; // copy in memory in case browser storage is blocked
+function getBox() {
+  let b = store.get(OUTBOX) || outboxMem;
+  if (b && b.type === "progress") b = { items: { [b.id]: b }, savedAt: b.savedAt }; // older single-result format
+  if (!b || typeof b.items !== "object" || !b.items) b = { items: {}, savedAt: Date.now() };
+  return b;
+}
+function saveBox(b) { outboxMem = b; store.set(OUTBOX, b); }
+const pending = () => Object.values(getBox().items).filter(o => o && !o.acked);
+function allSent() { return pending().length === 0; }
+function currentOutbox() { return getBox().items[attemptId] || null; }
+function sendLive() {
+  if (MODE !== "student") return;
+  const payload = progressPayload();
+  const b = getBox();
+  b.items[attemptId] = payload; b.savedAt = payload.savedAt = Date.now();
+  saveBox(b);
+  ensureConnection();
+  updateSendStatus();
+}
+// Each unconfirmed result is posted to Firebase (resent every 8 seconds until the teacher's screen confirms it).
+async function flushOutbox() {
+  for (const o of pending()) {
+    const k = o.id + ":" + o.seq;
+    if (sentAt[k] && Date.now() - sentAt[k] < 8000) continue;
+    sentAt[k] = Date.now();
+    const m = fbMsg(o); if (!m) continue;
+    try { await fbReq("POST", ROOM + "/in", m); lastPostFailed = false; }
+    catch (e) { lastPostFailed = !e.status; } // no status = no network; 401 = the teacher's screen hasn't opened this class yet
+  }
+}
+// Replies from the teacher's screen; only checked while something is waiting.
+async function stPoll() {
+  let got; try { got = await fbReq("GET", ROOM + "/out/" + deviceId); } catch (e) { return; }
+  if (!got || typeof got !== "object") return;
+  for (const k of Object.keys(got)) {
+    let d = null; try { d = JSON.parse(got[k] && got[k].p); } catch (e) {}
+    if (d && d.type === "ack") {
+      const b = getBox(), o = b.items[d.id];
+      if (o && d.seq >= o.seq && !o.acked) { o.acked = true; saveBox(b); }
+    }
+    fbReq("DELETE", ROOM + "/out/" + deviceId + "/" + k).catch(() => {});
+  }
+  updateSendStatus();
+}
+async function ensureConnection() {
+  if (MODE !== "student" || stBusy || allSent()) return;
+  stBusy = true;
+  try { await flushOutbox(); await stPoll(); } finally { stBusy = false; updateSendStatus(); }
+}
+setInterval(ensureConnection, 2000);
+window.addEventListener("online", () => { if (MODE === "student") { for (const k in sentAt) delete sentAt[k]; ensureConnection(); } });
+
+function updateSendStatus() {
+  if (MODE !== "student" || !started) return;
+  const o = currentOutbox();
+  const sent = (!o || o.acked) && allSent();
+  const pill = $("liveStat");
+  // Full wording, plus a short form that only shows on an upright phone (screen readers always get the full wording)
+  const say = (long, short, cls) => { pill.className = "live-stat" + cls; pill.replaceChildren(el("span", { class: "ls-long", text: long }), el("span", { class: "ls-short", "aria-hidden": "true", text: short })); };
+  if (!sent && lastPostFailed) say("Can't reach the live results. Keep this page open", "Not sent", "");
+  else if (sent) say("Sent to your teacher ✓", "✓ Sent", " ok");
+  else say("Waiting for your teacher's screen…", "Waiting…", "");
+  if (submitted) {
+    const s = $("saveStatus"); s.hidden = false;
+    if (sent) { s.className = "save ok"; s.textContent = "Sent to your teacher ✓"; }
+    else { s.className = "save wait"; s.textContent = "Waiting for your teacher's screen. Keep this page open and your results will send automatically."; }
+  }
+}
+
+/* ---------- Start the right page ---------- */
+if (MODE === "teacher") {
+  teacherInit();
+} else {
+  $("app").hidden = false;
+  document.title = TASK_TITLE;
+  if (LINK_CLASS) { $("classTag").hidden = false; $("classShow").textContent = LINK_CLASS; }
+  else { $("classField").hidden = false; $("cl").required = true; }
+  // A result from an earlier visit that never reached the teacher is sent now.
+  purgeExpired();
+  if (!allSent()) ensureConnection();
+}
+</script>
+</body>
+</html>
